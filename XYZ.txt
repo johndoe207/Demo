@@ -1,0 +1,949 @@
+Slip 1
+Q1. Hill climbing to maximize f(x) = -x^2 + 4x. [10 Marks]
+def f(x):
+return -x*x + 4*x
+x = 0
+step = 0.1
+while True:
+if f(x + step) > f(x):
+x += step
+elif f(x - step) > f(x):
+x -= step
+else:
+break
+print("Maximum x =", round(x, 2))
+print("Maximum value =", round(f(x), 2))
+Q2. Depth First Search; graph from Slip 1, start 1 and goal 8. [16 Marks]
+graph = {
+1: [2, 3], 2: [4, 5], 3: [6, 7],
+4: [8], 5: [8], 6: [8], 7: [8], 8: []
+}
+start = int(input("Start node: "))
+goal = int(input("Goal node: "))
+visited = set()
+def dfs(node):
+if node == goal:
+print(node, end=" ")
+return True
+if node in visited:
+return False
+visited.add(node)
+print(node, end=" ")
+for nxt in graph.get(node, []):
+if dfs(nxt):
+return True
+return False
+if not dfs(start):
+print("Goal not found")
+
+Slip 2
+Q1. Generate a calendar for a given month and year. [10 Marks]
+import calendar
+month = int(input("Enter month (1-12): "))
+year = int(input("Enter year: "))
+print(calendar.month(year, month))
+Q2. Depth First Search; graph from Slip 2, start 1 and goal 7. [16 Marks]
+graph = {
+1: [2, 3], 2: [4], 3: [2, 5, 7],
+4: [6], 5: [4, 7], 6: [], 7: []
+}
+start = int(input("Start node: "))
+goal = int(input("Goal node: "))
+visited = set()
+def dfs(node):
+if node == goal:
+print(node, end=" ")
+return True
+if node in visited:
+return False
+visited.add(node)
+print(node, end=" ")
+for nxt in graph.get(node, []):
+if dfs(nxt):
+return True
+return False
+if not dfs(start):
+print("Goal not found")
+
+Slip 3
+Q1. Remove punctuation marks from a given string. [10 Marks]
+import string
+text = input("Enter a string: ")
+result = ""
+for ch in text:
+if ch not in string.punctuation:
+result += ch
+print("After removing punctuation:", result)
+Q2. Depth First Search; graph from Slip 3, start 2 and goal 7. [16 Marks]
+graph = {
+1: [2, 3, 4], 2: [1, 4, 5],
+3: [1, 4, 5, 6, 7], 4: [1, 2, 3, 7],
+5: [2, 3, 6, 7], 6: [3, 5, 7],
+7: [3, 4, 5, 6]
+}
+start = int(input("Start node: "))
+goal = int(input("Goal node: "))
+visited = set()
+def dfs(node):
+if node == goal:
+print(node, end=" ")
+return True
+if node in visited:
+return False
+visited.add(node)
+print(node, end=" ")
+for nxt in graph.get(node, []):
+if dfs(nxt):
+return True
+return False
+if not dfs(start):
+print("Goal not found")
+
+Slip 4
+Q1. Implement the Hangman game. [10 Marks]
+word = "python"
+guessed = []
+chances = 6
+while chances > 0:
+display = ""
+for ch in word:
+display += ch if ch in guessed else "_"
+print("Word:", display)
+if display == word:
+print("You won!")
+break
+letter = input("Guess one letter: ").lower()
+if len(letter) != 1 or not letter.isalpha():
+print("Enter one alphabet.")
+continue
+if letter in guessed:
+print("Already guessed.")
+else:
+guessed.append(letter)
+if letter not in word:
+chances -= 1
+print("Wrong! Chances left:", chances)
+if chances == 0:
+print("You lost. Word was:", word)
+Q2. Breadth First Search; graph from Slip 4, start 1 and goal 8. [16 Marks]
+from collections import deque
+graph = {
+1: [2, 3], 2: [4, 5], 3: [6, 7],
+4: [8], 5: [8], 6: [8], 7: [8], 8: []
+}
+start = int(input("Start node: "))
+goal = int(input("Goal node: "))
+queue = deque([[start]])
+visited = set()
+while queue:
+path = queue.popleft()
+node = path[-1]
+if node == goal:
+print("Path:", path)
+break
+if node not in visited:
+visited.add(node)
+for nxt in graph.get(node, []):
+queue.append(path + [nxt])
+else:
+print("Goal not found")
+
+Slip 5
+Q1. Implement lemmatization using NLTK. [10 Marks]
+import nltk
+from nltk.stem import WordNetLemmatizer
+nltk.download("wordnet", quiet=True)
+nltk.download("omw-1.4", quiet=True)
+lemmatizer = WordNetLemmatizer()
+words = ["cars", "playing", "mice", "dogs"]
+for word in words:
+print(word, "->", lemmatizer.lemmatize(word))
+Q2. Breadth First Search; graph from Slip 5, start 1 and goal 8. [16 Marks]
+from collections import deque
+graph = {
+1: [2, 4], 2: [1, 3, 4], 3: [2, 4, 5, 6, 7, 8],
+4: [1, 2, 3, 7], 5: [3, 7, 8],
+6: [3, 8], 7: [3, 4, 5, 8], 8: [3, 5, 6, 7]
+}
+start = int(input("Start node: "))
+goal = int(input("Goal node: "))
+queue = deque([[start]])
+visited = set()
+while queue:
+path = queue.popleft()
+node = path[-1]
+if node == goal:
+print("Path:", path)
+break
+if node not in visited:
+visited.add(node)
+for nxt in graph.get(node, []):
+queue.append(path + [nxt])
+else:
+print("Goal not found")
+
+Slip 6
+Q1. Remove stop words from a text file using NLTK. [10 Marks]
+import nltk
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+nltk.download("punkt", quiet=True)
+nltk.download("punkt_tab", quiet=True)
+nltk.download("stopwords", quiet=True)
+with open("input.txt", "r") as file:
+text = file.read()
+words = word_tokenize(text)
+stop = set(stopwords.words("english"))
+result = [w for w in words if w.lower() not in stop]
+print(" ".join(result))
+Q2. Breadth First Search; graph from Slip 6, start 1 and goal 8. [16 Marks]
+from collections import deque
+graph = {
+1: [2, 4], 2: [1, 3, 4], 3: [2, 4, 5, 6, 7, 8],
+4: [1, 2, 3, 7], 5: [3, 7, 8],
+6: [3, 8], 7: [3, 4, 5, 8], 8: [3, 5, 6, 7]
+}
+start = int(input("Start node: "))
+goal = int(input("Goal node: "))
+queue = deque([[start]])
+visited = set()
+while queue:
+path = queue.popleft()
+node = path[-1]
+if node == goal:
+print("Path:", path)
+break
+if node not in visited:
+visited.add(node)
+for nxt in graph.get(node, []):
+queue.append(path + [nxt])
+else:
+print("Goal not found")
+
+Slip 7
+Q1. Implement Tic-Tac-Toe using Alpha-Beta pruning. [10 Marks]
+board = [" "] * 9
+def win(p):
+lines = [(0,1,2),(3,4,5),(6,7,8),
+(0,3,6),(1,4,7),(2,5,8),
+(0,4,8),(2,4,6)]
+return any(all(board[i] == p for i in line) for line in lines)
+def minimax(max_turn, alpha, beta):
+if win("O"): return 1
+if win("X"): return -1
+if " " not in board: return 0
+if max_turn:
+best = -2
+for i in range(9):
+if board[i] == " ":
+board[i] = "O"
+best = max(best, minimax(False, alpha, beta))
+board[i] = " "
+alpha = max(alpha, best)
+if beta <= alpha: break
+return best
+else:
+best = 2
+for i in range(9):
+if board[i] == " ":
+board[i] = "X"
+best = min(best, minimax(True, alpha, beta))
+board[i] = " "
+beta = min(beta, best)
+if beta <= alpha: break
+return best
+def show():
+for i in range(0, 9, 3):
+print(board[i], "|", board[i+1], "|", board[i+2])
+while True:
+show()
+move = int(input("Your move (1-9): ")) - 1
+if move not in range(9) or board[move] != " ":
+print("Invalid move")
+continue
+board[move] = "X"
+if win("X"): show(); print("You win!"); break
+if " " not in board: show(); print("Draw!"); break
+best_score, best_move = -2, -1
+for i in range(9):
+if board[i] == " ":
+board[i] = "O"
+score = minimax(False, -2, 2)
+board[i] = " "
+if score > best_score:
+best_score, best_move = score, i
+board[best_move] = "O"
+if win("O"): show(); print("Computer wins!"); break
+if " " not in board: show(); print("Draw!"); break
+Q2. Implement a simple chatbot. [16 Marks]
+print("College Information Chatbot")
+print("Ask about courses, fees, timing, library or location.")
+print("Type bye to exit.")
+while True:
+q = input("You: ").lower()
+if "course" in q:
+print("Bot: Our college offers UG and PG courses.")
+elif "fee" in q:
+print("Bot: Contact the college office for fee details.")
+elif "time" in q or "timing" in q:
+print("Bot: College timing is 9 AM to 4 PM.")
+elif "library" in q:
+print("Bot: The library is open during college hours.")
+elif "location" in q or "address" in q:
+print("Bot: The college is in Pune.")
+elif q == "bye":
+print("Bot: Goodbye!")
+break
+else:
+print("Bot: Sorry, I do not know that.")
+
+Slip 8
+Q1. Count uppercase and lowercase alphabets in a string. [10 Marks]
+text = input("Enter a string: ")
+upper = 0
+lower = 0
+for ch in text:
+if ch.isupper():
+upper += 1
+elif ch.islower():
+lower += 1
+print("Uppercase letters:", upper)
+print("Lowercase letters:", lower)
+Q2. Solve the Tic-Tac-Toe problem (two players). [16 Marks]
+board = [" "] * 9
+wins = [(0,1,2), (3,4,5), (6,7,8),
+(0,3,6), (1,4,7), (2,5,8),
+(0,4,8), (2,4,6)]
+def show():
+for i in range(0, 9, 3):
+print(board[i], "|", board[i+1], "|", board[i+2])
+player = "X"
+while True:
+show()
+pos = int(input("Player " + player + ", position 1-9: ")) - 1
+if pos not in range(9) or board[pos] != " ":
+print("Invalid move")
+continue
+board[pos] = player
+if any(all(board[i] == player for i in line) for line in wins):
+show()
+print(player, "wins!")
+break
+if " " not in board:
+show()
+print("Draw!")
+break
+player = "O" if player == "X" else "X"
+
+Slip 9
+Q1. Solve the 8-puzzle problem using A* algorithm. [10 Marks]
+import heapq
+start = (1, 2, 3, 4, 0, 6, 7, 5, 8)
+goal = (1, 2, 3, 4, 5, 6, 7, 8, 0)
+def h(state):
+return sum(1 for i, x in enumerate(state)
+if x != 0 and x != goal[i])
+def next_states(state):
+z = state.index(0)
+for p in (z-3, z+3, z-1, z+1):
+if 0 <= p < 9 and not (abs(p-z) == 1 and p//3 != z//3):
+s = list(state)
+s[z], s[p] = s[p], s[z]
+yield tuple(s)
+pq = [(h(start), 0, start, [])]
+visited = set()
+while pq:
+f, g, state, path = heapq.heappop(pq)
+if state in visited: continue
+visited.add(state)
+path = path + [state]
+if state == goal:
+for s in path:
+print(s[:3], s[3:6], s[6:])
+break
+for nxt in next_states(state):
+if nxt not in visited:
+heapq.heappush(pq, (g+1+h(nxt), g+1, nxt, path))
+else:
+print("No solution")
+Q2. Water jug problem: 5-gallon and 7-gallon jugs; make 4 gallons in the second jug. [16 Marks]
+from collections import deque
+capacity = (5, 7)
+start = (0, 0)
+goal = 4
+queue = deque([(start, [start])])
+visited = {start}
+while queue:
+(a, b), path = queue.popleft()
+if b == goal:
+print("Steps:")
+for state in path: print(state)
+break
+x = min(a, capacity[1] - b)
+y = min(b, capacity[0] - a)
+states = [(5,b), (a,7), (0,b), (a,0),
+(a-x,b+x), (a+y,b-y)]
+for s in states:
+if s not in visited:
+visited.add(s)
+queue.append((s, path + [s]))
+
+Slip 10
+Q1. Solve the cryptarithmetic problem TWO + TWO = FOUR. [10 Marks]
+from itertools import permutations
+letters = "TWOFUR"
+for p in permutations("0123456789", len(letters)):
+d = dict(zip(letters, p))
+if d["T"] == "0" or d["F"] == "0": continue
+two = int(d["T"] + d["W"] + d["O"])
+four = int(d["F"] + d["O"] + d["U"] + d["R"])
+if two + two == four:
+print(two, "+", two, "=", four)
+break
+else:
+print("No solution found")
+Q2. Implement a simple chatbot. [16 Marks]
+print("College Information Chatbot")
+print("Ask about courses, fees, timing, library or location.")
+print("Type bye to exit.")
+while True:
+q = input("You: ").lower()
+if "course" in q:
+print("Bot: Our college offers UG and PG courses.")
+elif "fee" in q:
+print("Bot: Contact the college office for fee details.")
+elif "time" in q or "timing" in q:
+print("Bot: College timing is 9 AM to 4 PM.")
+elif "library" in q:
+print("Bot: The library is open during college hours.")
+elif "location" in q or "address" in q:
+print("Bot: The college is in Pune.")
+elif q == "bye":
+print("Bot: Goodbye!")
+break
+else:
+print("Bot: Sorry, I do not know that.")
+
+Slip 11
+Q1. Use Means-End Analysis to transform one lowercase string into another. [10 Marks]
+start = input("Enter starting string: ")
+goal = input("Enter goal string: ")
+current = list(start)
+target = list(goal)
+for i in range(min(len(current), len(target))):
+if current[i] != target[i]:
+print("Change", current[i], "to", target[i])
+current[i] = target[i]
+while len(current) > len(target):
+print("Delete", current[-1])
+current.pop()
+while len(current) < len(target):
+ch = target[len(current)]
+print("Add", ch)
+current.append(ch)
+print("Final string:", "".join(current))
+Q2. Water jug problem: 4-gallon and 3-gallon jugs; make 2 gallons in the second jug. [16 Marks]
+from collections import deque
+capacity = (4, 3)
+queue = deque([((0, 0), [(0, 0)])])
+visited = {(0, 0)}
+while queue:
+(a, b), path = queue.popleft()
+if b == 2:
+print("Steps:")
+for state in path: print(state)
+break
+x = min(a, 3-b)
+y = min(b, 4-a)
+states = [(4,b), (a,3), (0,b), (a,0),
+(a-x,b+x), (a+y,b-y)]
+for s in states:
+if s not in visited:
+visited.add(s)
+queue.append((s, path + [s]))
+
+Slip 12
+Q1. Generate a calendar for a given month and year. [10 Marks]
+import calendar
+month = int(input("Enter month (1-12): "))
+year = int(input("Enter year: "))
+print(calendar.month(year, month))
+Q2. Simulate the 4-Queens problem. [16 Marks]
+N = 4
+board = [-1] * N
+def safe(row, col):
+for r in range(row):
+if board[r] == col or abs(board[r] - col) == abs(r-row):
+return False
+return True
+def solve(row):
+if row == N:
+for r in range(N):
+print(" ".join("Q" if board[r] == c else "." for c in range(N)))
+return True
+for col in range(N):
+if safe(row, col):
+board[row] = col
+if solve(row + 1): return True
+return False
+solve(0)
+
+Slip 13
+Q1. Implement the Minimax algorithm. [10 Marks]
+def minimax(depth, node, maximizing, values):
+if depth == 2:
+return values[node]
+left = minimax(depth+1, node*2, not maximizing, values)
+right = minimax(depth+1, node*2+1, not maximizing, values)
+if maximizing:
+return max(left, right)
+return min(left, right)
+values = [3, 5, 2, 9]
+print("Best value:", minimax(0, 0, True, values))
+Q2. Simulate the 8-Queens problem. [16 Marks]
+N = 8
+board = [-1] * N
+def safe(row, col):
+for r in range(row):
+if board[r] == col or abs(board[r] - col) == abs(r-row):
+return False
+return True
+def solve(row):
+if row == N:
+for r in range(N):
+print(" ".join("Q" if board[r] == c else "." for c in range(N)))
+return True
+for col in range(N):
+if safe(row, col):
+board[row] = col
+if solve(row + 1): return True
+return False
+solve(0)
+
+Slip 14
+Q1. Sort the words of a sentence in alphabetical order. [10 Marks]
+sentence = input("Enter a sentence: ")
+words = sentence.split()
+words.sort(key=str.lower)
+print(" ".join(words))
+Q2. Simulate the N-Queens problem. [16 Marks]
+N = int(input("Enter N: "))
+board = [-1] * N
+def safe(row, col):
+for r in range(row):
+if board[r] == col or abs(board[r] - col) == abs(r-row):
+return False
+return True
+def solve(row):
+if row == N:
+for r in range(N):
+print(" ".join("Q" if board[r] == c else "." for c in range(N)))
+print()
+return
+for col in range(N):
+if safe(row, col):
+board[row] = col
+solve(row + 1)
+board[row] = -1
+solve(0)
+
+Slip 15
+Q1. Implement the Monkey and Banana problem. [10 Marks]
+monkey = "door"
+box = "corner"
+banana = "middle"
+print("Monkey starts at", monkey)
+print("Monkey walks to the box.")
+monkey = box
+print("Monkey pushes the box under the banana.")
+monkey = banana
+box = banana
+print("Monkey climbs on the box.")
+if monkey == banana and box == banana:
+print("Monkey gets the banana!")
+Q2. Implement Iterative Deepening Depth First Search; goal node G. [16 Marks]
+graph = {
+"A": ["B", "C"], "B": ["D", "E"],
+"C": ["F"], "D": [], "E": ["G"],
+"F": ["G"], "G": []
+}
+def dls(node, goal, depth):
+if node == goal: return [node]
+if depth == 0: return None
+for child in graph.get(node, []):
+path = dls(child, goal, depth-1)
+if path: return [node] + path
+return None
+for limit in range(10):
+result = dls("A", "G", limit)
+if result:
+print("Path:", result)
+break
+
+Slip 16
+Q1. Implement the Tower of Hanoi problem. [10 Marks]
+def hanoi(n, source, helper, destination):
+if n == 1:
+print("Move disk 1 from", source, "to", destination)
+return
+hanoi(n-1, source, destination, helper)
+print("Move disk", n, "from", source, "to", destination)
+hanoi(n-1, helper, source, destination)
+n = int(input("Enter number of disks: "))
+hanoi(n, "A", "B", "C")
+Q2. Solve the Tic-Tac-Toe problem (two players). [16 Marks]
+board = [" "] * 9
+wins = [(0,1,2), (3,4,5), (6,7,8),
+(0,3,6), (1,4,7), (2,5,8),
+(0,4,8), (2,4,6)]
+def show():
+for i in range(0, 9, 3):
+print(board[i], "|", board[i+1], "|", board[i+2])
+player = "X"
+while True:
+show()
+pos = int(input("Player " + player + ", position 1-9: ")) - 1
+if pos not in range(9) or board[pos] != " ":
+print("Invalid move")
+continue
+board[pos] = player
+if any(all(board[i] == player for i in line) for line in wins):
+show()
+print(player, "wins!")
+break
+if " " not in board:
+show()
+print("Draw!")
+break
+player = "O" if player == "X" else "X"
+
+Slip 17
+Q1. Hill climbing to maximize a mathematical function. [10 Marks]
+def f(x):
+return -x*x + 4*x
+x = 0
+step = 0.1
+while True:
+if f(x + step) > f(x):
+x += step
+elif f(x - step) > f(x):
+x -= step
+else:
+break
+print("Maximum x =", round(x, 2))
+print("Maximum value =", round(f(x), 2))
+Q2. Implement A* search; start vertex A and goal vertex G (graph from Slip 17). [16 Marks]
+import heapq
+graph = {
+"A": {"B": 9, "C": 4, "D": 7},
+"B": {"E": 11}, "C": {"E": 17, "F": 12},
+"D": {"F": 14}, "E": {"G": 5},
+"F": {"G": 9}, "G": {}
+}
+h = {"A": 21, "B": 14, "C": 18, "D": 18,
+"E": 5, "F": 8, "G": 0}
+pq = [(h["A"], 0, "A", ["A"])]
+best = {}
+while pq:
+f, cost, node, path = heapq.heappop(pq)
+if node == "G":
+print("Path:", path)
+print("Total cost:", cost)
+break
+if node in best and best[node] <= cost: continue
+best[node] = cost
+for nxt, weight in graph[node].items():
+new_cost = cost + weight
+heapq.heappush(pq, (new_cost+h[nxt], new_cost,
+nxt, path+[nxt]))
+
+Slip 18
+Q1. Remove stop words from a text file using NLTK. [10 Marks]
+import nltk
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+nltk.download("punkt", quiet=True)
+nltk.download("punkt_tab", quiet=True)
+nltk.download("stopwords", quiet=True)
+with open("input.txt", "r") as file:
+text = file.read()
+words = word_tokenize(text)
+stop = set(stopwords.words("english"))
+result = [w for w in words if w.lower() not in stop]
+print(" ".join(result))
+Q2. Arrange 5 rectangular and 4 square objects in a room using an A*-style search; assume dimensions and room size. [16
+Marks]
+import heapq
+# Five rectangles (3x2) and four squares (2x2).
+objects = [(3, 2)] * 5 + [(2, 2)] * 4
+room_width = 8
+# Best-first placement: place each object in the current row
+# if it fits; otherwise start a new row.
+queue = [(0, 0, 0, [])]
+while queue:
+rows, i, used, placements = heapq.heappop(queue)
+if i == len(objects):
+print("Placement (row, width, height):")
+for p in placements: print(p)
+break
+w, h = objects[i]
+if used + w <= room_width:
+heapq.heappush(queue, (rows, i+1, used+w,
+placements+[(rows+1, w, h)]))
+else:
+heapq.heappush(queue, (rows+1, i+1, w,
+placements+[(rows+2, w, h)]))
+
+Slip 19
+Q1. Implement the Hangman game. [10 Marks]
+word = "python"
+guessed = []
+chances = 6
+while chances > 0:
+display = ""
+for ch in word:
+display += ch if ch in guessed else "_"
+print("Word:", display)
+if display == word:
+print("You won!")
+break
+letter = input("Guess one letter: ").lower()
+if len(letter) != 1 or not letter.isalpha():
+print("Enter one alphabet.")
+continue
+if letter in guessed:
+print("Already guessed.")
+else:
+guessed.append(letter)
+if letter not in word:
+chances -= 1
+print("Wrong! Chances left:", chances)
+if chances == 0:
+print("You lost. Word was:", word)
+Q2. Implement A* search on the graph from Slip 19; start A and goal F. [16 Marks]
+import heapq
+graph = {
+"A": {"B": 2, "E": 3},
+"B": {"C": 1, "F": 9},
+"C": {}, "E": {"D": 6},
+"D": {"F": 1}, "F": {}
+}
+h = {"A": 11, "B": 6, "C": 99, "D": 1, "E": 7, "F": 0}
+pq = [(h["A"], 0, "A", ["A"])]
+visited = set()
+while pq:
+f, cost, node, path = heapq.heappop(pq)
+if node == "F":
+print("Best path:", path)
+print("Total cost:", cost)
+break
+if node in visited: continue
+visited.add(node)
+for nxt, weight in graph[node].items():
+if nxt not in visited:
+new_cost = cost + weight
+heapq.heappush(pq, (new_cost+h[nxt], new_cost,
+nxt, path+[nxt]))
+
+Slip 20
+Q1. Build a chatbot that provides college-related information. [10 Marks]
+print("College Information Chatbot")
+print("Ask about courses, fees, timing, library or location.")
+print("Type bye to exit.")
+while True:
+q = input("You: ").lower()
+if "course" in q:
+print("Bot: Our college offers UG and PG courses.")
+elif "fee" in q:
+print("Bot: Contact the college office for fee details.")
+elif "time" in q or "timing" in q:
+print("Bot: College timing is 9 AM to 4 PM.")
+elif "library" in q:
+print("Bot: The library is open during college hours.")
+elif "location" in q or "address" in q:
+print("Bot: The college is in Pune.")
+elif q == "bye":
+print("Bot: Goodbye!")
+break
+else:
+print("Bot: Sorry, I do not know that.")
+Q2. Implement the Minimax algorithm. [16 Marks]
+def minimax(depth, node, maximizing, values):
+if depth == 2:
+return values[node]
+left = minimax(depth+1, node*2, not maximizing, values)
+right = minimax(depth+1, node*2+1, not maximizing, values)
+if maximizing:
+return max(left, right)
+return min(left, right)
+values = [3, 5, 2, 9]
+print("Best value:", minimax(0, 0, True, values))
+
+Slip 21
+Q1. Remove punctuation marks from a given string. [10 Marks]
+import string
+text = input("Enter a string: ")
+result = ""
+for ch in text:
+if ch not in string.punctuation:
+result += ch
+print("After removing punctuation:", result)
+Q2. Solve the cryptarithmetic problem GO + TO = OUT. [16 Marks]
+from itertools import permutations
+letters = "GOTU"
+for p in permutations("0123456789", 4):
+d = dict(zip(letters, p))
+if d["G"] == "0" or d["T"] == "0" or d["O"] == "0":
+continue
+go = int(d["G"] + d["O"])
+to = int(d["T"] + d["O"])
+out = int(d["O"] + d["U"] + d["T"])
+if go + to == out:
+print(go, "+", to, "=", out)
+break
+else:
+print("No solution found")
+
+Slip 22
+Q1. Implement Alpha-Beta pruning. [10 Marks]
+def alphabeta(depth, node, maximizing, values, alpha, beta):
+if depth == 2:
+return values[node]
+if maximizing:
+best = -float("inf")
+for child in (node*2, node*2+1):
+best = max(best, alphabeta(depth+1, child, False,
+values, alpha, beta))
+alpha = max(alpha, best)
+if beta <= alpha: break
+return best
+else:
+best = float("inf")
+for child in (node*2, node*2+1):
+best = min(best, alphabeta(depth+1, child, True,
+values, alpha, beta))
+beta = min(beta, best)
+if beta <= alpha: break
+return best
+values = [3, 5, 2, 9]
+print("Best value:", alphabeta(0, 0, True, values,
+-float("inf"), float("inf")))
+Q2. Implement a simple chatbot. [16 Marks]
+print("College Information Chatbot")
+print("Ask about courses, fees, timing, library or location.")
+print("Type bye to exit.")
+while True:
+q = input("You: ").lower()
+if "course" in q:
+print("Bot: Our college offers UG and PG courses.")
+elif "fee" in q:
+print("Bot: Contact the college office for fee details.")
+elif "time" in q or "timing" in q:
+print("Bot: College timing is 9 AM to 4 PM.")
+elif "library" in q:
+print("Bot: The library is open during college hours.")
+elif "location" in q or "address" in q:
+print("Bot: The college is in Pune.")
+elif q == "bye":
+print("Bot: Goodbye!")
+break
+else:
+print("Bot: Sorry, I do not know that.")
+
+Slip 23
+Q1. Implement the Tower of Hanoi problem. [10 Marks]
+def hanoi(n, source, helper, destination):
+if n == 1:
+print("Move disk 1 from", source, "to", destination)
+return
+hanoi(n-1, source, destination, helper)
+print("Move disk", n, "from", source, "to", destination)
+hanoi(n-1, helper, source, destination)
+n = int(input("Enter number of disks: "))
+hanoi(n, "A", "B", "C")
+Q2. Solve the cryptarithmetic problem SEND + MORE = MONEY. [16 Marks]
+from itertools import permutations
+letters = "SENDMORY"
+for p in permutations("0123456789", 8):
+d = dict(zip(letters, p))
+if d["S"] == "0" or d["M"] == "0": continue
+send = int("".join(d[x] for x in "SEND"))
+more = int("".join(d[x] for x in "MORE"))
+money = int("".join(d[x] for x in "MONEY"))
+if send + more == money:
+print(send, "+", more, "=", money)
+break
+
+Slip 24
+Q1. Sort the words of a sentence in alphabetical order. [10 Marks]
+sentence = input("Enter a sentence: ")
+words = sentence.split()
+words.sort(key=str.lower)
+print(" ".join(words))
+Q2. Solve the cryptarithmetic problem CROSS + ROADS = DANGER. [16 Marks]
+from itertools import permutations
+letters = "CROSADNGE"
+for p in permutations("0123456789", len(letters)):
+d = dict(zip(letters, p))
+if d["C"] == "0" or d["R"] == "0" or d["D"] == "0":
+continue
+cross = int("".join(d[x] for x in "CROSS"))
+roads = int("".join(d[x] for x in "ROADS"))
+danger = int("".join(d[x] for x in "DANGER"))
+if cross + roads == danger:
+print(cross, "+", roads, "=", danger)
+break
+
+Slip 25
+Q1. Build a chatbot that provides college-related information. [10 Marks]
+print("College Information Chatbot")
+print("Ask about courses, fees, timing, library or location.")
+print("Type bye to exit.")
+while True:
+q = input("You: ").lower()
+if "course" in q:
+print("Bot: Our college offers UG and PG courses.")
+elif "fee" in q:
+print("Bot: Contact the college office for fee details.")
+elif "time" in q or "timing" in q:
+print("Bot: College timing is 9 AM to 4 PM.")
+elif "library" in q:
+print("Bot: The library is open during college hours.")
+elif "location" in q or "address" in q:
+print("Bot: The college is in Pune.")
+elif q == "bye":
+print("Bot: Goodbye!")
+break
+else:
+print("Bot: Sorry, I do not know that.")
+Q2. Solve the 8-puzzle problem. [16 Marks]
+import heapq
+start = (1, 2, 3, 4, 0, 6, 7, 5, 8)
+goal = (1, 2, 3, 4, 5, 6, 7, 8, 0)
+def h(state):
+return sum(1 for i, x in enumerate(state)
+if x != 0 and x != goal[i])
+def next_states(state):
+z = state.index(0)
+for p in (z-3, z+3, z-1, z+1):
+if 0 <= p < 9 and not (abs(p-z) == 1 and p//3 != z//3):
+s = list(state)
+s[z], s[p] = s[p], s[z]
+yield tuple(s)
+pq = [(h(start), 0, start, [])]
+visited = set()
+while pq:
+f, g, state, path = heapq.heappop(pq)
+if state in visited: continue
+visited.add(state)
+path = path + [state]
+if state == goal:
+for s in path:
+print(s[:3], s[3:6], s[6:])
+break
+for nxt in next_states(state):
+if nxt not in visited:
+heapq.heappush(pq, (g+1+h(nxt), g+1, nxt, path))
+else:
+print("No solution")
+

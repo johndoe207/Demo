@@ -1,0 +1,648 @@
+Q1. Calculate factorial of a number.
+using System;
+class Program {
+static void Main() {
+Console.Write("Enter number: ");
+int n = int.Parse(Console.ReadLine());
+long fact = 1;
+for (int i = 1; i <= n; i++) fact *= i;
+Console.WriteLine("Factorial = " + fact);
+}
+}
+Q2. Accept and display student ID, name, course and date of birth.
+using System;
+class Student {
+static void Main() {
+Console.Write("Student ID: ");
+string id = Console.ReadLine();
+Console.Write("Student Name: ");
+string name = Console.ReadLine();
+Console.Write("Course Name: ");
+string course = Console.ReadLine();
+Console.Write("Date of Birth: ");
+string dob = Console.ReadLine();
+Console.WriteLine("\\nStudent Details");
+Console.WriteLine("ID: " + id);
+Console.WriteLine("Name: " + name);
+Console.WriteLine("Course: " + course);
+Console.WriteLine("DOB: " + dob);
+}
+}
+Q3. Check whether a number is prime.
+using System;
+class Program {
+static void Main() {
+Console.Write("Enter number: ");
+int n = int.Parse(Console.ReadLine());
+bool prime = n > 1;
+for (int i = 2; i <= Math.Sqrt(n); i++)
+if (n % i == 0) prime = false;
+Console.WriteLine(prime ? "Prime" : "Not Prime");
+}
+}
+Q4. Implement multilevel inheritance and display one student's data.
+using System;
+class Person {
+public string Name;
+public void GetPerson() {
+Console.Write("Name: "); Name = Console.ReadLine();
+}
+}
+class Student : Person {
+public int Roll;
+public void GetStudent() {
+Console.Write("Roll No: "); Roll = int.Parse(Console.ReadLine());
+}
+}
+class Result : Student {
+public double Marks;
+public void GetResult() {
+Console.Write("Marks: "); Marks = double.Parse(Console.ReadLine());
+}
+public void Display() {
+Console.WriteLine(Name + " " + Roll + " " + Marks);
+}
+}
+class Program {
+static void Main() {
+Result s = new Result();
+s.GetPerson(); s.GetStudent(); s.GetResult(); s.Display();
+}
+}
+Q5. Sort an array in ascending and descending order.
+using System;
+class Program {
+static void Main() {
+int[] a = { 5, 2, 8, 1, 3 };
+Array.Sort(a);
+Console.WriteLine("Ascending: " + string.Join(" ", a));
+Array.Reverse(a);
+Console.WriteLine("Descending: " + string.Join(" ", a));
+}
+}
+
+Q6. Create a Windows Forms application for basic arithmetic operations.
+// Add TextBoxes: txtA, txtB; Labels: lblResult;
+// Add Buttons: btnAdd, btnSub, btnMul, btnDiv.
+using System;
+using System.Windows.Forms;
+public partial class Form1 : Form {
+public Form1() { InitializeComponent(); }
+private void btnAdd_Click(object s, EventArgs e) {
+double a = double.Parse(txtA.Text), b = double.Parse(txtB.Text);
+lblResult.Text = (a + b).ToString();
+}
+private void btnSub_Click(object s, EventArgs e) {
+double a = double.Parse(txtA.Text), b = double.Parse(txtB.Text);
+lblResult.Text = (a - b).ToString();
+}
+private void btnMul_Click(object s, EventArgs e) {
+double a = double.Parse(txtA.Text), b = double.Parse(txtB.Text);
+lblResult.Text = (a * b).ToString();
+}
+private void btnDiv_Click(object s, EventArgs e) {
+double a = double.Parse(txtA.Text), b = double.Parse(txtB.Text);
+lblResult.Text = b == 0 ? "Cannot divide by zero" : (a / b).ToString();
+}
+}
+Q7. Check whether a string is palindrome.
+using System;
+class Program {
+static void Main() {
+Console.Write("Enter string: ");
+string s = Console.ReadLine().ToLower();
+char[] a = s.ToCharArray();
+Array.Reverse(a);
+Console.WriteLine(s == new string(a) ? "Palindrome" : "Not Palindrome");
+}
+}
+Q8. Join name and message; change label style and colors using checkboxes and ColorDialog.
+// Form controls: txtName, txtMessage, lblText,
+// chkBold, chkItalic, chkUnderline, btnShow, btnColor.
+using System.Drawing;
+using System.Windows.Forms;
+private void btnShow_Click(object sender, System.EventArgs e) {
+lblText.Text = txtName.Text + " " + txtMessage.Text;
+FontStyle style = FontStyle.Regular;
+if (chkBold.Checked) style |= FontStyle.Bold;
+if (chkItalic.Checked) style |= FontStyle.Italic;
+if (chkUnderline.Checked) style |= FontStyle.Underline;
+lblText.Font = new Font(lblText.Font, style);
+}
+private void btnColor_Click(object sender, System.EventArgs e) {
+using (ColorDialog cd = new ColorDialog()) {
+if (cd.ShowDialog() == DialogResult.OK)
+lblText.ForeColor = cd.Color;
+}
+using (ColorDialog cd = new ColorDialog()) {
+if (cd.ShowDialog() == DialogResult.OK)
+lblText.BackColor = cd.Color;
+}
+}
+Q9. Find the largest number in an array.
+using System;
+class Program {
+static void Main() {
+int[] a = { 12, 45, 7, 89, 23 };
+int max = a[0];
+foreach (int n in a)
+if (n > max) max = n;
+Console.WriteLine("Largest = " + max);
+}
+}
+
+Q10. Create a color list and change the form color when the button is clicked.
+// Add ComboBox named cmbColor and Button named btnChange.
+using System.Drawing;
+using System.Windows.Forms;
+public Form1() {
+InitializeComponent();
+cmbColor.Items.AddRange(new object[] { "Red", "Green", "Blue", "Yellow" });
+cmbColor.SelectedIndex = 0;
+}
+private void btnChange_Click(object sender, System.EventArgs e) {
+switch (cmbColor.Text) {
+case "Red": this.BackColor = Color.Red; break;
+case "Green": this.BackColor = Color.Green; break;
+case "Blue": this.BackColor = Color.Blue; break;
+case "Yellow": this.BackColor = Color.Yellow; break;
+}
+}
+Q11. Accept two numbers and perform addition, subtraction, multiplication and division.
+using System;
+class Program {
+static void Main() {
+Console.Write("First number: ");
+double a = double.Parse(Console.ReadLine());
+Console.Write("Second number: ");
+double b = double.Parse(Console.ReadLine());
+Console.WriteLine("Addition = " + (a + b));
+Console.WriteLine("Subtraction = " + (a - b));
+Console.WriteLine("Multiplication = " + (a * b));
+Console.WriteLine(b != 0 ? "Division = " + (a / b) : "Cannot divide by zero");
+}
+}
+Q12. Display flower names in two columns using RadioButtons and show selected flower in a label.
+// Windows Forms: RadioButtons r1-r4, Label lblFlower, Button btnShow.
+private void btnShow_Click(object sender, System.EventArgs e) {
+if (r1.Checked) lblFlower.Text = "Rose";
+else if (r2.Checked) lblFlower.Text = "Lotus";
+else if (r3.Checked) lblFlower.Text = "Lily";
+else if (r4.Checked) lblFlower.Text = "Jasmine";
+}
+// Set r1/r2 in first column and r3/r4 in second column
+// using two GroupBoxes or a TableLayoutPanel.
+Q13. Accept an M x N matrix and perform addition and transpose.
+using System;
+class Program {
+static void Main() {
+int[,] a = { {1, 2}, {3, 4} };
+int[,] b = { {5, 6}, {7, 8} };
+int r = a.GetLength(0), c = a.GetLength(1);
+Console.WriteLine("Addition:");
+for (int i=0; i<r; i++) {
+for (int j=0; j<c; j++) Console.Write((a[i,j]+b[i,j])+" ");
+Console.WriteLine();
+}
+Console.WriteLine("Transpose of first matrix:");
+for (int j=0; j<c; j++) {
+for (int i=0; i<r; i++) Console.Write(a[i,j]+" ");
+Console.WriteLine();
+}
+}
+}
+Q14. Implement stack push, pop, top and empty operations.
+using System;
+using System.Collections.Generic;
+class Program {
+static void Main() {
+Stack<int> s = new Stack<int>();
+s.Push(10); s.Push(20); s.Push(30);
+Console.WriteLine("Top = " + s.Peek());
+Console.WriteLine("Popped = " + s.Pop());
+Console.WriteLine("Is Empty = " + (s.Count == 0));
+Console.WriteLine("Top now = " + s.Peek());
+}
+}
+
+Q15. Find minimum and maximum elements in an array.
+using System;
+class Program {
+static void Main() {
+int[] a = { 12, 4, 56, 2, 34 };
+int min = a[0], max = a[0];
+foreach (int n in a) {
+if (n < min) min = n;
+if (n > max) max = n;
+}
+Console.WriteLine("Minimum = " + min);
+Console.WriteLine("Maximum = " + max);
+}
+}
+Q16. Create Student table, insert records and perform the given queries.
+-- SQL queries (execute in SQL Server)
+CREATE TABLE Student (
+RollNo INT, Name VARCHAR(30), Per FLOAT
+);
+INSERT INTO Student VALUES
+(1,'Kiran',92),(2,'Amit',35),(3,'Komal',95),
+(4,'Ravi',65),(5,'Neha',38);
+-- a) Delete students below 40 percent
+DELETE FROM Student WHERE Per < 40;
+-- b) Names of students above 90 percent
+SELECT Name FROM Student WHERE Per > 90;
+-- c) Names starting with K
+SELECT Name FROM Student WHERE Name LIKE 'K%';
+Q17. Find occurrences of a character in a string using a function.
+using System;
+class Program {
+static int CountChar(string s, char ch) {
+int count = 0;
+foreach (char c in s)
+if (c == ch) count++;
+return count;
+}
+static void Main() {
+Console.Write("Enter string: ");
+string s = Console.ReadLine();
+Console.Write("Enter character: ");
+char ch = char.Parse(Console.ReadLine());
+Console.WriteLine("Occurrences = " + CountChar(s, ch));
+}
+}
+Q18. Create Person base class and derive Student and Instructor classes with constructors and print methods.
+using System;
+class Person {
+protected string name, birthdate;
+public Person(string n, string b) { name=n; birthdate=b; }
+public virtual void Print() {
+Console.WriteLine(name + " " + birthdate);
+}
+}
+class Student : Person {
+string course;
+public Student(string n, string b, string c) : base(n,b) { course=c; }
+public override void Print() {
+base.Print(); Console.WriteLine("Course: " + course);
+}
+}
+class Instructor : Person {
+double salary;
+public Instructor(string n, string b, double s) : base(n,b) { salary=s; }
+public override void Print() {
+base.Print(); Console.WriteLine("Salary: " + salary);
+}
+}
+class Program {
+static void Main() {
+new Student("Asha","01-01-2004","BSc").Print();
+new Instructor("Raj","02-02-1980",45000).Print();
+}
+}
+
+Q19. Check whether a number is Armstrong.
+using System;
+class Program {
+static void Main() {
+Console.Write("Enter number: ");
+int n = int.Parse(Console.ReadLine()), temp = n, sum = 0;
+int digits = n.ToString().Length;
+while (temp > 0) {
+int d = temp % 10;
+sum += (int)Math.Pow(d, digits);
+temp /= 10;
+}
+Console.WriteLine(sum == n ? "Armstrong" : "Not Armstrong");
+}
+}
+Q20. Check whether a number entered in a TextBox is palindrome and show result in a Label.
+// Windows Forms controls: txtNumber, lblResult, btnCheck.
+private void btnCheck_Click(object sender, System.EventArgs e) {
+string s = txtNumber.Text;
+char[] a = s.ToCharArray();
+System.Array.Reverse(a);
+lblResult.Text = (s == new string(a))
+? "Palindrome" : "Not Palindrome";
+}
+Q21. Find the top and bottom elements of a stack.
+using System;
+using System.Collections.Generic;
+class Program {
+static void Main() {
+Stack<int> s = new Stack<int>();
+s.Push(10); s.Push(20); s.Push(30);
+Console.WriteLine("Top element = " + s.Peek());
+int[] a = s.ToArray();
+Console.WriteLine("Bottom element = " + a[a.Length-1]);
+}
+}
+Q22. Implement multiple inheritance using interfaces.
+using System;
+interface IStudent {
+void Study();
+}
+interface ISports {
+void Play();
+}
+class Person : IStudent, ISports {
+public void Study() { Console.WriteLine("Student is studying"); }
+public void Play() { Console.WriteLine("Student is playing"); }
+}
+class Program {
+static void Main() {
+Person p = new Person();
+p.Study();
+p.Play();
+}
+}
+Q23. Calculate the sum of first and last digits of a number.
+using System;
+class Program {
+static void Main() {
+Console.Write("Enter number: ");
+int n = Math.Abs(int.Parse(Console.ReadLine()));
+int last = n % 10, first = n;
+while (first >= 10) first /= 10;
+Console.WriteLine("Sum = " + (first + last));
+}
+}
+
+Q24. Join name and message; change label style and foreground/background colors.
+// Windows Forms: txtName, txtMessage, lblText,
+// chkBold, chkItalic, chkUnderline, btnShow, btnColor.
+private void btnShow_Click(object sender, System.EventArgs e) {
+lblText.Text = txtName.Text + " " + txtMessage.Text;
+System.Drawing.FontStyle f = System.Drawing.FontStyle.Regular;
+if (chkBold.Checked) f |= System.Drawing.FontStyle.Bold;
+if (chkItalic.Checked) f |= System.Drawing.FontStyle.Italic;
+if (chkUnderline.Checked) f |= System.Drawing.FontStyle.Underline;
+lblText.Font = new System.Drawing.Font(lblText.Font, f);
+}
+private void btnColor_Click(object sender, System.EventArgs e) {
+using (var d = new System.Windows.Forms.ColorDialog())
+if (d.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+lblText.ForeColor = d.Color;
+using (var d = new System.Windows.Forms.ColorDialog())
+if (d.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+lblText.BackColor = d.Color;
+}
+Q25. Demonstrate the use of a private assembly.
+// Class library project: MyLibrary
+namespace MyLibrary {
+public class Message {
+public void Show() {
+System.Console.WriteLine("Private assembly example");
+}
+}
+}
+// Build the project to create MyLibrary.dll.
+// In another project, add a reference to MyLibrary.dll,
+// then use:
+class Program {
+static void Main() {
+MyLibrary.Message m = new MyLibrary.Message();
+m.Show();
+}
+}
+// Keep the DLL in the application's output folder.
+Q26. Create Teacher table, insert five records and display them in a DataGridView.
+// SQL Server table
+CREATE TABLE Teacher (
+TID INT, TName VARCHAR(30), Salary FLOAT
+);
+INSERT INTO Teacher VALUES
+(1,'Asha',30000),(2,'Raj',35000),(3,'Neha',32000),
+(4,'Amit',40000),(5,'Kiran',38000);
+// Windows Forms: DataGridView named dataGridView1
+using System.Data;
+using System.Data.SqlClient;
+private void Form1_Load(object sender, System.EventArgs e) {
+SqlConnection con = new SqlConnection(
+@"Data Source=.;Initial Catalog=College;Integrated Security=True");
+SqlDataAdapter da = new SqlDataAdapter("SELECT * FROM Teacher", con);
+DataTable dt = new DataTable();
+da.Fill(dt);
+dataGridView1.DataSource = dt;
+}
+Q27. Blink an image on a Windows Form using Timer control.
+// Add PictureBox pictureBox1 and Timer timer1.
+// Set timer1.Interval = 500 and add an image to pictureBox1.
+private bool visible = true;
+private void Form1_Load(object sender, System.EventArgs e) {
+timer1.Interval = 500;
+timer1.Start();
+}
+private void timer1_Tick(object sender, System.EventArgs e) {
+visible = !visible;
+pictureBox1.Visible = visible;
+}
+
+Q28. Use ADO.NET to insert, delete and update records in Emp table.
+using System;
+using System.Data.SqlClient;
+class Program {
+static void Main() {
+string cs = @"Data Source=.;Initial Catalog=College;Integrated Security=True";
+using (SqlConnection con = new SqlConnection(cs)) {
+con.Open();
+SqlCommand cmd = new SqlCommand(
+"INSERT INTO Emp VALUES (1,'Amit',30000)", con);
+cmd.ExecuteNonQuery();
+cmd = new SqlCommand("UPDATE Emp SET Salary=35000 WHERE ENo=1", con);
+cmd.ExecuteNonQuery();
+cmd = new SqlCommand("DELETE FROM Emp WHERE ENo=1", con);
+cmd.ExecuteNonQuery();
+Console.WriteLine("Insert, Update and Delete completed.");
+}
+}
+}
+// Table: Emp(ENo INT, EName VARCHAR(30), Salary FLOAT)
+Q29. Scroll text from left to right on a Windows Form using Timer.
+// Add Label lblText and Timer timer1 to the form.
+private int x = 0;
+private void Form1_Load(object sender, System.EventArgs e) {
+lblText.Text = "Welcome to C#";
+timer1.Interval = 50;
+timer1.Start();
+}
+private void timer1_Tick(object sender, System.EventArgs e) {
+x += 5;
+lblText.Left = x;
+if (x > this.ClientSize.Width) x = -lblText.Width;
+}
+Q30. Perform DDL queries: create, alter and drop a table.
+using System;
+using System.Data.SqlClient;
+class Program {
+static void Main() {
+string cs = @"Data Source=.;Initial Catalog=College;Integrated Security=True";
+using (SqlConnection con = new SqlConnection(cs)) {
+con.Open();
+new SqlCommand("CREATE TABLE Demo(Id INT, Name VARCHAR(30))", con)
+.ExecuteNonQuery();
+new SqlCommand("ALTER TABLE Demo ADD Age INT", con)
+.ExecuteNonQuery();
+new SqlCommand("DROP TABLE Demo", con)
+.ExecuteNonQuery();
+}
+Console.WriteLine("DDL queries executed.");
+}
+}
+Q31. Accept an integer and throw an exception if it is below 0 or above 1000.
+using System;
+class Program {
+static void Main() {
+try {
+Console.Write("Enter number: ");
+int n = int.Parse(Console.ReadLine());
+if (n < 0 || n > 1000)
+throw new Exception("Number must be between 0 and 1000.");
+Console.WriteLine("Valid number: " + n);
+}
+catch (Exception e) {
+Console.WriteLine("Error: " + e.Message);
+}
+}
+}
+
+Q32. Use virtual display method in Employee, Programmer and Manager classes.
+using System;
+class Employee {
+public string Name;
+public Employee(string n) { Name = n; }
+public virtual void Display() {
+Console.WriteLine("Employee: " + Name);
+}
+}
+class Programmer : Employee {
+public Programmer(string n) : base(n) { }
+public override void Display() {
+Console.WriteLine("Programmer: " + Name);
+}
+}
+class Manager : Employee {
+public Manager(string n) : base(n) { }
+public override void Display() {
+Console.WriteLine("Manager: " + Name);
+}
+}
+class Program {
+static void Main() {
+Employee e = new Programmer("Amit"); e.Display();
+e = new Manager("Neha"); e.Display();
+}
+}
+Q33. Swap three integers and three float values using function overloading.
+using System;
+class Program {
+static void Swap(ref int a, ref int b, ref int c) {
+int t = a; a = b; b = c; c = t;
+}
+static void Swap(ref float a, ref float b, ref float c) {
+float t = a; a = b; b = c; c = t;
+}
+static void Main() {
+int a=1, b=2, c=3;
+float x=1.1f, y=2.2f, z=3.3f;
+Swap(ref a, ref b, ref c);
+Swap(ref x, ref y, ref z);
+Console.WriteLine(a+" "+b+" "+c);
+Console.WriteLine(x+" "+y+" "+z);
+}
+}
+Q34. Multiply two 3 x 3 matrices.
+using System;
+class Program {
+static void Main() {
+int[,] a = { {1,2,3}, {4,5,6}, {7,8,9} };
+int[,] b = { {1,2,3}, {4,5,6}, {7,8,9} };
+int[,] c = new int[3,3];
+for (int i=0; i<3; i++)
+for (int j=0; j<3; j++)
+for (int k=0; k<3; k++)
+c[i,j] += a[i,k] * b[k,j];
+for (int i=0; i<3; i++) {
+for (int j=0; j<3; j++) Console.Write(c[i,j] + " ");
+Console.WriteLine();
+}
+}
+}
+Q35. Compare the contents of two files using StreamReader.
+using System;
+using System.IO;
+class Program {
+static void Main() {
+using (StreamReader a = new StreamReader("file1.txt"))
+using (StreamReader b = new StreamReader("file2.txt")) {
+string x = a.ReadToEnd();
+string y = b.ReadToEnd();
+Console.WriteLine(x == y ? "Files are same" : "Files are different");
+}
+}
+}
+Q36. Display the multiplication table of a number in a ListBox.
+// Windows Forms: TextBox txtNumber, Button btnShow, ListBox listBox1.
+private void btnShow_Click(object sender, System.EventArgs e) {
+int n = int.Parse(txtNumber.Text);
+listBox1.Items.Clear();
+for (int i = 1; i <= 10; i++)
+listBox1.Items.Add(n + " x " + i + " = " + (n * i));
+}
+
+Q37. Display all prime numbers between 1 and 100 on a Label.
+// Windows Forms: Label lblPrimes, Button btnShow.
+private void btnShow_Click(object sender, System.EventArgs e) {
+string result = "";
+for (int n = 2; n <= 100; n++) {
+bool prime = true;
+for (int i = 2; i <= Math.Sqrt(n); i++)
+if (n % i == 0) { prime = false; break; }
+if (prime) result += n + " ";
+}
+lblPrimes.Text = result;
+}
+Q38. Create a calculator Windows Form for basic arithmetic operations.
+// Add TextBoxes txtA, txtB; Label lblResult;
+// Buttons btnAdd, btnSub, btnMul, btnDiv.
+private double A() { return double.Parse(txtA.Text); }
+private double B() { return double.Parse(txtB.Text); }
+private void btnAdd_Click(object s, System.EventArgs e) {
+lblResult.Text = (A()+B()).ToString();
+}
+private void btnSub_Click(object s, System.EventArgs e) {
+lblResult.Text = (A()-B()).ToString();
+}
+private void btnMul_Click(object s, System.EventArgs e) {
+lblResult.Text = (A()*B()).ToString();
+}
+private void btnDiv_Click(object s, System.EventArgs e) {
+lblResult.Text = B()==0 ? "Cannot divide by zero" : (A()/B()).ToString();
+}
+Q39. Display all perfect numbers between 1 and 100.
+using System;
+class Program {
+static void Main() {
+for (int n = 1; n <= 100; n++) {
+int sum = 0;
+for (int i = 1; i < n; i++)
+if (n % i == 0) sum += i;
+if (sum == n) Console.WriteLine(n);
+}
+}
+}
+Q40. Accept an M x N matrix and find sums of lower and upper triangle elements.
+using System;
+class Program {
+static void Main() {
+int[,] a = { {1,2,3}, {4,5,6}, {7,8,9} };
+int n = a.GetLength(0), lower = 0, upper = 0;
+for (int i=0; i<n; i++)
+for (int j=0; j<n; j++) {
+if (i >= j) lower += a[i,j];
+if (i <= j) upper += a[i,j];
+}
+Console.WriteLine("Lower triangle sum = " + lower);
+Console.WriteLine("Upper triangle sum = " + upper);
+}
+}
+
